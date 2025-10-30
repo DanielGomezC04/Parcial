@@ -1,5 +1,6 @@
 from sqlmodel import Session, select
 from models import Libro
+from models import Usuario
 
 def crear_libro(session: Session, libro: Libro):
     session.add(libro)
@@ -17,6 +18,24 @@ def eliminar_libro(session: Session, id: int):
     libro = session.get(Libro, id)
     if libro:
         session.delete(libro)
+        session.commit()
+        return True
+    return False
+
+
+def crear_usuario(session: Session, usuario: Usuario):
+    session.add(usuario)
+    session.commit()
+    session.refresh(usuario)
+    return usuario
+
+def obtener_usuarios(session: Session):
+    return session.exec(select(Usuario)).all()
+
+def eliminar_usuario(session: Session, id: int):
+    usuario = session.get(Usuario, id)
+    if usuario:
+        session.delete(usuario)
         session.commit()
         return True
     return False
