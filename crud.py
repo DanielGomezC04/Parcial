@@ -1,6 +1,5 @@
 from sqlmodel import Session, select
-from models import Libro
-from models import Usuario
+from models import Libro, Usuario
 
 def crear_libro(session: Session, libro: Libro):
     session.add(libro)
@@ -21,6 +20,10 @@ def eliminar_libro(session: Session, id: int):
         session.commit()
         return True
     return False
+
+def buscar_libros_por_titulo(session: Session, titulo: str):
+    statement = select(Libro).where(Libro.titulo.contains(titulo))
+    return session.exec(statement).all()
 
 
 def crear_usuario(session: Session, usuario: Usuario):
