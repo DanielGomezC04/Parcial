@@ -7,6 +7,12 @@ class Libro(SQLModel, table=True):
     autor: str
     anio_publicacion: int
     disponible: bool = True
+    
+    @validator("anio_publicacion")
+    def validar_anio(cls, v):
+        if v < 0 or v > 2025:
+            raise ValueError("Año de publicación inválido")
+        return v
 
 class Usuario(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
